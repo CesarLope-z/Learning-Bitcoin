@@ -1,0 +1,23 @@
+services:
+  workshop:
+    image: ckuemmerle/cubo-bitcoin-workshop:2026-06
+    init: true
+    volumes:
+      - ./work:/workspace
+      - bitcoin-signet:/home/workshop/.bitcoin
+      - bitcoin-regtest:/home/workshop/.bitcoin-regtest
+      - lnd-data:/home/workshop/.lnd
+    ports:
+      - "127.0.0.1:8888:8888"
+      - "127.0.0.1:38332:38332"
+      - "127.0.0.1:38333:38333"
+      - "127.0.0.1:18443:18443"
+      - "127.0.0.1:18444:18444"
+      - "127.0.0.1:28332:28332"
+      - "127.0.0.1:28333:28333"
+    command: sleep infinity
+
+volumes:
+  bitcoin-signet:
+  bitcoin-regtest:
+  lnd-data:
